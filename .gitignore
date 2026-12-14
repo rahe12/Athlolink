@@ -1,0 +1,12 @@
+@'
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+.vault_storage/
+vault_storage/
+npm-debug.log*
+package-lock.json.backup
+package.json.backup
+'@ | Set-Content -Encoding ASCII .gitignore

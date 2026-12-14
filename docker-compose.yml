@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# AthloLink — Docker Compose for Local Development & Staging
+# ─────────────────────────────────────────────────────────────────────────────
+# Usage:
+#   docker compose up --build          # Start all services
+#   docker compose up -d               # Start in background
+#   docker compose down                # Stop all services
+#   docker compose logs -f athlolink   # View app logs
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  athlolink:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: athlolink_app
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+
+    # Docker Compose does not automatically load .env.local for interpolation.
+    # Inject the app's settings directly from that file instead.
+    env_file:
+      - .env.local
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    volumes:
+      # Mount local vault storage for development (remove in production)
+      - ./vault_storage:/app/.vault_storage
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Notes:
+# - AthloLink uses Neon PostgreSQL (cloud) — no local Postgres container needed
+# - For production, use Docker secrets or a vault service (e.g., AWS Secrets Manager)
+# - The .vault_storage volume is for local dev only
+# ─────────────────────────────────────────────────────────────────────────────
