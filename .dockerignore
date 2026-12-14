@@ -39,3 +39,5 @@ scripts/check-db.mjs
 README.md
 *.md
 *.sql
+Jenkinsfile
+jenkins/
