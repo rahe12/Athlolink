@@ -42,7 +42,7 @@ FROM node:20-alpine AS runner
 
 # Local OCR for passport / ID images and scanned PDFs. No identity document is
 # sent to an external OCR provider; Tesseract and Poppler run inside this container.
-RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-eng poppler-utils
+
 
 WORKDIR /app
 
