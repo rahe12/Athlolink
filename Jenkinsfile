@@ -20,7 +20,7 @@ pipeline {
   stages {
     stage('Prepare Node') {
       steps {
-        sh 'apk add --no-cache libc6-compat'
+        sh 'apk add --no-cache libc6-compat docker-cli'
         sh 'node --version'
         sh 'npm --version'
       }
@@ -51,12 +51,6 @@ pipeline {
     }
 
     stage('Package Docker image') {
-      agent {
-        docker {
-          image 'docker:cli'
-          args '-u root'
-        }
-      }
       steps {
         sh 'docker build --tag athlolink:${BUILD_NUMBER} .'
         sh 'docker image inspect "athlolink:${BUILD_NUMBER}" --format "image={{.Id}}"'
