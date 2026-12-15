@@ -28,7 +28,7 @@ pipeline {
 
     stage('Install dependencies') {
       steps {
-        sh 'npm ci --no-audit --no-fund'
+        sh 'npm ci --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000 --fetch-timeout=300000 --cache .npm-cache'
       }
     }
 
