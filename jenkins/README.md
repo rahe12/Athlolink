@@ -1,6 +1,6 @@
 # Jenkins CI
 
-This project uses the root `Jenkinsfile` to install dependencies, run automated tests and an npm security audit, and build the Next.js production app.
+This project uses the root `Jenkinsfile` to install dependencies, run automated tests and an npm security audit, build the Next.js app, and package it as a Docker image tagged with the Jenkins build number.
 
 ## Run Jenkins locally with Docker
 

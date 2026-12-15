@@ -52,9 +52,11 @@ Plan → Commit and push → Jenkins Pipeline job checks main → Install and au
 ### 5. Containerization and deployment — 7 marks
 
 - [x] Build AthloLink with the multi-stage root `Dockerfile`.
+- [x] Add a Jenkins packaging stage that builds `athlolink:<build-number>` after the production build.
 - [x] Run it using `docker-compose.yml` with port mapping and a container health check.
 - [x] Keep local environment secrets outside the Docker build context and image.
 - [ ] Demonstrate the app container running and healthy after deployment.
+- [ ] Capture a successful Jenkins Docker packaging stage and verify the image exists locally.
 - [ ] Automate a staging deployment after CI succeeds (for example, rebuild/restart the Compose app on a designated staging host or publish an image and deploy that image).
 - [ ] Keep deployment credentials in Jenkins credentials or the deployment environment, not in Git or build logs.
 - [ ] Document how to roll back to the last known good image/commit.

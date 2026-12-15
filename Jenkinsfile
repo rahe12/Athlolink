@@ -49,5 +49,18 @@ pipeline {
         sh 'npm run build'
       }
     }
+
+    stage('Package Docker image') {
+      agent {
+        docker {
+          image 'docker:cli'
+          args '-u root'
+        }
+      }
+      steps {
+        sh 'docker build --tag athlolink:${BUILD_NUMBER} .'
+        sh 'docker image inspect "athlolink:${BUILD_NUMBER}" --format "image={{.Id}}"'
+      }
+    }
   }
 }
