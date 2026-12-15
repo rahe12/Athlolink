@@ -1,20 +1,14 @@
 import { NextResponse } from 'next/server';
-import { z } from 'zod';
 import { withAuth, ROLES } from '../../../../lib/rbac.js';
 import { query } from '../../../../lib/db.js';
+import { athleteDevelopmentSchemas } from '../../../../lib/athleteDevelopmentSchemas.mjs';
 
 export const dynamic = 'force-dynamic';
-
-const schemas = {
-  progress: z.object({ metricName: z.string().trim().min(1).max(80), metricValue: z.number().finite(), unit: z.string().max(24).default(''), recordedOn: z.string().date().optional(), note: z.string().max(500).optional() }),
-  injury: z.object({ bodyArea: z.string().trim().min(1).max(80), occurredOn: z.string().date().optional(), severity: z.enum(['mild', 'moderate', 'serious']), details: z.string().max(2000).optional() }),
-  resource: z.object({ title: z.string().trim().min(1).max(120), url: z.string().url().max(2000), resourceType: z.enum(['stats', 'video', 'article', 'other']).default('stats') }),
-};
 
 export const POST = withAuth(async (request, { user }) => {
   try {
     const body = await request.json();
-    const parsed = schemas[body.type]?.safeParse(body);
+    const parsed = athleteDevelopmentSchemas[body.type]?.safeParse(body);
     if (!parsed?.success) return NextResponse.json({ error: 'Please check the submitted details.', details: parsed?.error?.flatten() }, { status: 400 });
     const owner = await query('SELECT athlete_id FROM athlete_profiles WHERE user_id = $1 LIMIT 1', [user.userId]);
     if (!owner.rows[0]) return NextResponse.json({ error: 'Athlete profile not found.' }, { status: 404 });

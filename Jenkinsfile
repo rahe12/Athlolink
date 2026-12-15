@@ -32,6 +32,12 @@ pipeline {
       }
     }
 
+    stage('Automated tests') {
+      steps {
+        sh 'npm test'
+      }
+    }
+
     stage('Security audit') {
       steps {
         sh 'npm audit --audit-level=high'

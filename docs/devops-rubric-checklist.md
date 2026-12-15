@@ -42,12 +42,12 @@ Plan → Commit and push → Jenkins Pipeline job checks main → Install and au
 
 ### 4. Automated testing — 4 marks
 
-- [ ] Add an automated test framework and a `test` script to `package.json`.
-- [ ] Cover important application behavior with tests, such as input validation, authentication/authorization, or health endpoint behavior.
-- [ ] Add a Jenkins `Test` stage before the production build; make test failures fail the pipeline.
+- [x] Add an automated test framework and a `test` script to `package.json` (Node's built-in test runner; no new dependency).
+- [x] Cover important application behavior with tests for progress, injury, and resource-link validation.
+- [x] Add a Jenkins `Automated tests` stage before security audit and production build; test failures fail the pipeline.
 - [ ] Save and show the test output from a Jenkins run.
 
-**Current gap:** `package.json` has no test script, and the Jenkinsfile does not run automated tests yet. Do not claim this section as complete until tests exist and pass.
+**Current status:** Six tests pass locally with `npm test`. Capture a successful Jenkins run before marking this rubric section complete.
 
 ### 5. Containerization and deployment — 7 marks
 

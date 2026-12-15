@@ -10,6 +10,10 @@ AthloLink is a Next.js 14 athlete discovery and development platform. It include
 4. Apply `athlolink_schema_v2.sql` to a new PostgreSQL database, then run `npm run migrate` for dashboard extensions.
 5. Start the app with `npm run dev` and open `http://localhost:3000`.
 
+## Run automated tests
+
+Run `npm test` to check athlete development form validation for progress entries, injury reports, and linked resources. The tests use Node's built-in test runner and do not require a database connection.
+
 Image uploads accept JPG, PNG, and WebP files up to 5 MB. Development can save profile images under `public/uploads` if S3 is unavailable. Production uploads require S3 or an S3 compatible bucket and a public CDN URL.
 
 ## Identity document OCR

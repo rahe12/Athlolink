@@ -50,7 +50,7 @@ This is the target design. Automated tests and pipeline deployment still need to
 | Priority | Work item | Completion evidence |
 | --- | --- | --- |
 | P0 | Configure one Jenkins Pipeline job from SCM for `rahe12/Athlolink`, branch `main`, script path `Jenkinsfile`. Add a repository credential only if needed. | The job loads the root `Jenkinsfile` and runs successfully. |
-| P1 | Add a small automated test suite and `npm test`; add a Jenkins test stage before the production build. | Jenkins displays passing test output and fails when a test fails. |
+| P1 | Add a small automated test suite and `npm test`; add a Jenkins test stage before the production build. **Implemented; Jenkins run still needs to be captured.** | Jenkins displays passing test output and fails when a test fails. |
 | P1 | Confirm the CI pipeline passes on a GitHub commit. | Green Jenkins run linked to the source commit. |
 | P2 | Select a staging target and automate deployment after successful CI. | Jenkins deployment stage and running staging app. |
 | P2 | Verify `/api/health`, capture container status, and review application logs. | Health response and log/status screenshots. |
