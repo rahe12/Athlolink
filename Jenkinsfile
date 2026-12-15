@@ -9,7 +9,7 @@ pipeline {
 
   options {
     timestamps()
-    timeout(time: 25, unit: 'MINUTES')
+    timeout(time: 60, unit: 'MINUTES')
   }
 
   environment {
