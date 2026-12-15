@@ -23,7 +23,15 @@ The Jenkins container can control Docker on this computer through the mounted so
 
 ## Create the project job
 
-Commit and push the root `Jenkinsfile` first. In Jenkins, create a **Multibranch Pipeline**, connect your Git repository (add Jenkins credentials if it is private), and scan the repository. Jenkins will discover branches containing the root `Jenkinsfile`.
+Commit and push the root `Jenkinsfile` first. In Jenkins, select **New Item → Pipeline**. Under **Pipeline**, choose **Pipeline script from SCM**, select **Git**, and enter:
+
+- Repository URL: `https://github.com/rahe12/Athlolink.git`
+- Branch specifier: `*/main`
+- Script path: `Jenkinsfile`
+
+If the repository is private, add Jenkins **Username with password** credentials using your GitHub username and a read-only personal access token as the password. For this local Jenkins instance, enable **Poll SCM** with `H/5 * * * *` to check for changes about every five minutes. A GitHub webhook is an option only when Jenkins is reachable from GitHub; `localhost` is not reachable from GitHub.
+
+Save the job and select **Build Now** for the first run. Later commits to `main` will be detected by SCM polling.
 
 The CI build does not need `.env.local`, database credentials, or vault keys. The app reads `JWT_SECRET` at runtime, so the production build does not need it. Configure runtime secrets separately for any deployment job; do not add them to this pipeline or commit them to the repository.
 
